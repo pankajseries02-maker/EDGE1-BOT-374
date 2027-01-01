@@ -233,6 +233,7 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       padding: 3px;
       background: linear-gradient(135deg, #22d3ee, #10b981);
       z-index: 1;
+      overflow: hidden;
     }
 
     .avatar-img {
@@ -242,6 +243,7 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       object-fit: cover;
       background: #0f172a;
       border: 3px solid #060b16;
+      display: block;
     }
 
     .verified-badge {
@@ -683,12 +685,17 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       <span id="onlineCounter">5,947 Traders Online Now</span>
     </div>
 
-    <!-- LOGO / PROFILE IMAGE -->
+    <!-- LOGO / PROFILE IMAGE (With Offline Built-in SVG Fallback) -->
     <div class="avatar-container reveal d-2">
       <div class="avatar-glow"></div>
       <div class="avatar-ring"></div>
       <div class="avatar-wrapper">
-        <img src="Edge.jpeg" alt="EDGE 1% BOT Logo" class="avatar-img">
+        <img 
+          id="brandLogo"
+          src="Edge.jpeg" 
+          alt="EDGE 1% BOT Logo" 
+          class="avatar-img"
+        >
       </div>
       <div class="verified-badge" title="Verified Channel">
         <i class="fa-solid fa-check"></i>
@@ -796,6 +803,29 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
   </div>
 
   <script>
+    // Built-in SVG Fallback if Edge.jpeg is missing or blocked
+    const logoImg = document.getElementById('brandLogo');
+    const fallbackSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="#060b16"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="url(#g)" stroke-width="4" opacity="0.5"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="url(#g)" font-family="Arial, sans-serif" font-weight="900" font-size="38" letter-spacing="2">EDGE</text>
+        <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="3">1% BOT</text>
+      </svg>`
+    );
+
+    logoImg.addEventListener('error', function () {
+      if (this.src !== fallbackSvg) {
+        this.src = fallbackSvg;
+      }
+    });
+
     // Meta Pixel Lead Tracking
     function trackLead() {
       if (typeof fbq === 'function') {

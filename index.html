@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EDGE 1% BOT - Official Telegram Channel</title>
+  <title>EDGE 1% BOT - Market Analysis &amp; Learning Community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,203 +37,97 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
     }
 
     body {
-      background-color: #030712;
+      background-color: #060913;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
       color: #f8fafc;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
-      padding: 16px 12px 28px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Animated Grid Background */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
-      background-size: 36px 36px;
-      animation: moveGrid 22s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes moveGrid {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(36px); }
-    }
-
-    /* Ambient Floating Glow Orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
-      animation: floatOrb 10s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 260px;
-      height: 260px;
-      background: #06b6d4;
-      top: -60px;
-      left: -60px;
-    }
-
-    .orb-2 {
-      width: 240px;
-      height: 240px;
-      background: #10b981;
-      bottom: -50px;
-      right: -50px;
-      animation-delay: -5s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(25px, 30px) scale(1.1); }
+      padding: 18px 12px 28px;
     }
 
     /* Main Glass Card */
     .mobile-card {
-      position: relative;
-      z-index: 1;
       width: 100%;
       max-width: 430px;
-      background: rgba(10, 18, 34, 0.78);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      border-top: 1px solid rgba(34, 211, 238, 0.45);
-      border-radius: 30px;
-      padding: 28px 20px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 28px;
+      padding: 28px 20px 24px;
       box-shadow: 
-        0 30px 60px -15px rgba(0, 0, 0, 0.85),
-        0 0 50px rgba(6, 182, 212, 0.12);
+        0 25px 50px -12px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(37, 99, 235, 0.1);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      position: relative;
       overflow: hidden;
-      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Top Scanning Neon Bar */
+    /* Top Ambient Light Bar */
     .mobile-card::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent, #06b6d4, #10b981, #06b6d4, transparent);
-      background-size: 200% 100%;
-      animation: scanBar 4s linear infinite;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3b82f6, #fbbf24, #3b82f6, transparent);
+      box-shadow: 0 0 15px #3b82f6;
     }
 
-    @keyframes scanBar {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    /* Staggered Entrance Helper */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .d-1 { animation-delay: 0.08s; }
-    .d-2 { animation-delay: 0.16s; }
-    .d-3 { animation-delay: 0.24s; }
-    .d-4 { animation-delay: 0.32s; }
-    .d-5 { animation-delay: 0.40s; }
-    .d-6 { animation-delay: 0.48s; }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Live Online Badge */
-    .online-badge {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      font-size: 12px;
+    /* Simple Educational Tag */
+    .edu-badge {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: #93c5fd;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 16px;
+      letter-spacing: 0.6px;
+      padding: 6px 14px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 22px;
-      letter-spacing: 0.2px;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+      text-transform: uppercase;
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulse 1.6s infinite;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
-      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    /* Avatar with Floating & Rotating Cyber Ring */
+    /* Profile Avatar with Subtle Glow */
     .avatar-container {
       position: relative;
       margin-bottom: 18px;
-      animation: floatAvatar 4.5s ease-in-out infinite;
-    }
-
-    @keyframes floatAvatar {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
     }
 
     .avatar-glow {
       position: absolute;
-      inset: -7px;
+      inset: -5px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #06b6d4, #10b981, transparent, #3b82f6, #06b6d4);
-      filter: blur(8px);
-      opacity: 0.75;
-      animation: spinGlow 5s linear infinite;
-    }
-
-    .avatar-ring {
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(34, 211, 238, 0.55);
-      animation: spinGlow 12s linear infinite reverse;
+      background: conic-gradient(from 0deg, #2563eb, #38bdf8, #fbbf24, #2563eb);
+      filter: blur(10px);
+      opacity: 0.55;
+      animation: spinGlow 7s linear infinite;
     }
 
     .avatar-wrapper {
       position: relative;
-      width: 110px;
-      height: 110px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #22d3ee, #10b981);
+      background: linear-gradient(135deg, #60a5fa, #fbbf24);
       z-index: 1;
-      overflow: hidden;
     }
 
     .avatar-img {
@@ -241,27 +135,8 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: #060b16;
-      border: 3px solid #060b16;
-      display: block;
-    }
-
-    .verified-badge {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      z-index: 2;
-      background: linear-gradient(135deg, #06b6d4, #0284c7);
-      color: #ffffff;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      border: 2px solid #060b16;
-      box-shadow: 0 0 14px rgba(6, 182, 212, 0.85);
+      background: #0f172a;
+      border: 3px solid #090d16;
     }
 
     @keyframes spinGlow {
@@ -269,85 +144,46 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       100% { transform: rotate(360deg); }
     }
 
-    /* Headings */
+    /* Main Headings */
     .main-title {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      background: linear-gradient(135deg, #ffffff 30%, #67e8f9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
+      color: #ffffff;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
       margin-bottom: 8px;
-    }
-
-    .bot-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #22d3ee;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
     }
 
     .sub-title {
       font-size: 13.5px;
       color: #cbd5e1;
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* Ratings */
-    .stars {
-      color: #fbbf24;
-      font-size: 15px;
-      letter-spacing: 3px;
-      margin-bottom: 4px;
-      text-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
-    }
-
-    .rating-text {
-      font-size: 12px;
-      color: #94a3b8;
       font-weight: 500;
+      line-height: 1.5;
+      max-width: 340px;
       margin-bottom: 22px;
     }
 
-    /* Cyber Glowing CTA Button */
+    /* Clean Glowing CTA Button */
     .cta-btn {
       position: relative;
       overflow: hidden;
       width: 100%;
-      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 50%, #10b981 100%);
-      background-size: 180% 180%;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #0284c7 100%);
       color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      padding: 17px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 16px 20px;
       border-radius: 16px;
-      border: 1px solid rgba(165, 243, 252, 0.5);
+      border: 1px solid rgba(147, 197, 253, 0.4);
       cursor: pointer;
-      box-shadow: 
-        0 10px 28px -6px rgba(6, 182, 212, 0.65),
-        0 0 22px rgba(16, 185, 129, 0.25);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.4s ease;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       text-decoration: none;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .cta-btn::after {
@@ -355,33 +191,30 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       position: absolute;
       top: 0;
       left: -100%;
-      width: 55%;
+      width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transform: skewX(-22deg);
-      animation: shimmer 3.2s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.5s infinite;
     }
 
     @keyframes shimmer {
       0% { left: -100%; }
-      55% { left: 160%; }
-      100% { left: 160%; }
+      55% { left: 150%; }
+      100% { left: 150%; }
     }
 
     .cta-btn:hover {
       transform: translateY(-2px);
-      background-position: 100% 0;
-      box-shadow: 
-        0 14px 32px -4px rgba(6, 182, 212, 0.8),
-        0 0 30px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 14px 30px -4px rgba(37, 99, 235, 0.7);
     }
 
     .cta-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    /* Stats Grid */
-    .stats-container {
+    /* Clean Info Grid (No unverified metrics) */
+    .info-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
@@ -389,86 +222,39 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       margin-bottom: 24px;
     }
 
-    .stat-card {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.14);
-      border-radius: 16px;
-      padding: 14px 6px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .info-card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 13px 6px;
     }
 
-    .stat-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(34, 211, 238, 0.45);
-      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.18);
-    }
-
-    .stat-val {
-      font-size: 19px;
-      font-weight: 800;
-      background: linear-gradient(180deg, #ffffff 0%, #67e8f9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-    }
-
-    .stat-lbl {
-      font-size: 10.5px;
-      color: #94a3b8;
-      font-weight: 700;
-      margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    /* Mid Section Titles */
-    .section-headline {
-      font-size: 19px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .section-headline span {
-      color: #34d399;
-      text-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
-    }
-
-    .section-sub {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #22d3ee;
+    .info-icon {
+      font-size: 16px;
+      color: #60a5fa;
       margin-bottom: 6px;
-      letter-spacing: 0.3px;
+    }
+
+    .info-lbl {
+      font-size: 11px;
+      color: #e2e8f0;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Section Titles */
+    .section-headline {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
 
     .section-desc {
       font-size: 12.5px;
       color: #94a3b8;
       margin-bottom: 18px;
-    }
-
-    /* Limited Access Banner */
-    .promo-banner {
-      width: 100%;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.14));
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 11px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      animation: pulseBorder 2.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseBorder {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.15); }
-      50% { box-shadow: 0 0 18px 2px rgba(16, 185, 129, 0.25); }
+      line-height: 1.5;
     }
 
     /* Features List */
@@ -476,55 +262,47 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       margin-bottom: 22px;
     }
 
     .feature-item {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 16px;
-      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 13px 15px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       text-align: left;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       color: #e2e8f0;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .feature-item:hover {
-      transform: translateX(4px);
-      border-color: rgba(34, 211, 238, 0.35);
-      background: rgba(15, 23, 42, 0.85);
     }
 
     .feature-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(6, 182, 212, 0.15);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: #22d3ee;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 14px;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(6, 182, 212, 0.2);
     }
 
-    /* Disclaimer Box */
+    /* Disclaimer & Meta Compliance Box */
     .disclaimer-box {
       width: 100%;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 18px;
-      text-align: center;
+      text-align: left;
     }
 
     .disclaimer-text {
@@ -534,7 +312,9 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       margin-bottom: 8px;
     }
 
-    .disclaimer-text strong { color: #cbd5e1; }
+    .disclaimer-text strong {
+      color: #cbd5e1;
+    }
 
     .meta-disclaimer {
       font-size: 10px;
@@ -544,21 +324,23 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       padding-top: 8px;
     }
 
-    .meta-disclaimer strong { color: #94a3b8; }
+    .meta-disclaimer strong {
+      color: #94a3b8;
+    }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px 18px;
+      gap: 10px 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 16px;
       width: 100%;
     }
 
     .footer-link {
-      font-size: 12px;
-      color: #38bdf8;
+      font-size: 11.5px;
+      color: #60a5fa;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -568,16 +350,16 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
     }
 
     .footer-link:hover {
-      color: #67e8f9;
+      color: #93c5fd;
       text-decoration: underline;
     }
 
-    /* Modal Styles */
+    /* Dark Glass Modal Styles */
     .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -594,22 +376,22 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
     }
 
     .modal-box {
-      background: #0b1324;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       width: 100%;
       max-width: 400px;
       max-height: 80vh;
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
-      transform: translateY(20px) scale(0.97);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(18px);
+      transition: transform 0.25s ease;
     }
 
     .modal-overlay.active .modal-box {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     .modal-header {
@@ -622,7 +404,7 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
     }
 
     .modal-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: #ffffff;
     }
@@ -639,10 +421,7 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s;
     }
-
-    .close-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
     .modal-body {
       overflow-y: auto;
@@ -652,7 +431,9 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       text-align: left;
     }
 
-    .modal-body p { margin-bottom: 12px; }
+    .modal-body p {
+      margin-bottom: 12px;
+    }
 
     .contact-item {
       display: flex;
@@ -660,134 +441,109 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       gap: 12px;
       padding: 12px;
       background: rgba(30, 41, 59, 0.7);
-      border: 1px solid rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       margin-bottom: 10px;
     }
 
     .contact-item i {
-      color: #22d3ee;
+      color: #38bdf8;
       font-size: 18px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background FX -->
-  <div class="bg-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-
   <div class="mobile-card">
-    <!-- Live Online Badge -->
-    <div class="online-badge reveal d-1">
-      <span class="pulse-dot"></span>
-      <span id="onlineCounter">5,947 Traders Online Now</span>
+    <!-- Educational Badge -->
+    <div class="edu-badge">
+      <i class="fa-solid fa-book-open"></i>
+      <span>Educational Community</span>
     </div>
 
-    <!-- LOGO / PROFILE IMAGE (Direct Embedded SVG Logo - Instant Load) -->
-    <div class="avatar-container reveal d-2">
+    <!-- LOGO / PROFILE IMAGE -->
+    <div class="avatar-container">
       <div class="avatar-glow"></div>
-      <div class="avatar-ring"></div>
       <div class="avatar-wrapper">
-        <img 
-          id="brandLogo"
-          src="Edge.jpeg" 
-          alt="EDGE 1% BOT Logo" 
-          class="avatar-img"
-        >
-      </div>
-      <div class="verified-badge" title="Verified Channel">
-        <i class="fa-solid fa-check"></i>
+        <img src="Edge.jpeg" alt="EDGE 1% BOT Logo" class="avatar-img">
       </div>
     </div>
 
     <!-- Title & Subtitle -->
-    <div class="reveal d-3">
-      <h1 class="main-title">EDGE 1% BOT</h1>
-      <div class="bot-tag"><i class="fa-solid fa-microchip"></i> Smart Market Analysis</div>
-      <div class="sub-title">
-        🏆 India's Trusted Stock Market Community
-      </div>
-      <div class="stars">★★★★★</div>
-      <div class="rating-text">4.9/5 (2,340+ Verified Reviews)</div>
+    <h1 class="main-title">EDGE 1% BOT</h1>
+    <div class="sub-title">
+      A structured learning community for global market charts, technical analysis, and disciplined risk management.
     </div>
 
     <!-- Telegram CTA Button 1 -->
-    <a href="https://t.me/+NJyaGftQsQBlMTVl" onclick="trackLead()" target="_blank" rel="noopener noreferrer" class="cta-btn reveal d-4">
+    <a href="https://t.me/+NJyaGftQsQBlMTVl" onclick="trackLead()" target="_blank" rel="noopener noreferrer" class="cta-btn">
       <i class="fa-brands fa-telegram" style="font-size: 20px;"></i>
-      <span>Join Free Telegram Channel</span>
+      <span>Join Telegram Community</span>
       <span>&rarr;</span>
     </a>
 
-    <!-- Stats Grid -->
-    <div class="stats-container reveal d-5">
-      <div class="stat-card">
-        <div class="stat-val">50K+</div>
-        <div class="stat-lbl">Members</div>
+    <!-- Focus Areas Grid -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="info-lbl">Chart<br>Reading</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-val">5+</div>
-        <div class="stat-lbl">Years Exp.</div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="info-lbl">Market<br>Structure</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-val">95%</div>
-        <div class="stat-lbl">Accuracy</div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="info-lbl">Risk<br>Concepts</div>
       </div>
     </div>
 
     <!-- Mid Section Titles -->
-    <div class="reveal d-6" style="width: 100%;">
-      <div class="section-headline">Get <span>FREE</span> Daily Calls</div>
-      <div class="section-sub">for Stock Options</div>
-      <div class="section-desc">Join thousands of traders getting daily market analysis</div>
+    <div class="section-headline">What You Will Learn Inside</div>
+    <div class="section-desc">
+      Daily educational breakdowns designed to help learners study price behavior objectively.
+    </div>
 
-      <!-- Limited Access Banner -->
-      <div class="promo-banner">
-        <span>⚡</span>
-        <span>Limited FREE Access Available Today</span>
+    <!-- Features List -->
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <span>Global Currency Market Technical Breakdowns</span>
       </div>
-
-      <!-- Features List -->
-      <div class="feature-list">
-        <div class="feature-item">
-          <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
-          <span>Stock &amp; Options Levels</span>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-          <span>Educational Market Analysis</span>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
-          <span>50,000+ Subscribers Community</span>
-        </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-diagram-project"></i></div>
+        <span>Support, Resistance &amp; Price Action Frameworks</span>
       </div>
-
-      <!-- Telegram CTA Button 2 -->
-      <a href="https://t.me/+NJyaGftQsQBlMTVl" onclick="trackLead()" target="_blank" rel="noopener noreferrer" class="cta-btn">
-        <i class="fa-brands fa-telegram" style="font-size: 20px;"></i>
-        <span>Join Free Telegram Channel</span>
-        <span>&rarr;</span>
-      </a>
-
-      <!-- Disclaimer & Meta Compliance Text -->
-      <div class="disclaimer-box">
-        <div class="disclaimer-text">
-          <strong>Disclaimer:</strong> This channel is strictly for educational and informational purposes only. Trading in the stock market involves substantial financial risk. We are not SEBI-registered investment advisors. Please consult your certified financial advisor before making any investment decisions.
-        </div>
-        <div class="meta-disclaimer">
-          <strong>Meta Disclaimer:</strong> This site is not a part of the Meta™ website, Facebook™, or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Meta™ in any way. META™ and FACEBOOK™ are trademarks of Meta Platforms, Inc.
-        </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-compass"></i></div>
+        <span>Risk Management &amp; Trading Psychology Notes</span>
       </div>
+    </div>
 
-      <!-- Footer Links -->
-      <div class="footer-links">
-        <button class="footer-link" onclick="openModal('terms')">Terms &amp; Conditions</button>
-        <button class="footer-link" onclick="openModal('about')">About Us</button>
-        <button class="footer-link" onclick="openModal('disclaimer')">Disclaimer</button>
-        <button class="footer-link" onclick="openModal('contact')">Contact Us</button>
+    <!-- Telegram CTA Button 2 -->
+    <a href="https://t.me/+NJyaGftQsQBlMTVl" onclick="trackLead()" target="_blank" rel="noopener noreferrer" class="cta-btn">
+      <i class="fa-brands fa-telegram" style="font-size: 20px;"></i>
+      <span>Open Telegram Channel</span>
+      <span>&rarr;</span>
+    </a>
+
+    <!-- Disclaimer & Meta Compliance Box -->
+    <div class="disclaimer-box">
+      <div class="disclaimer-text">
+        <strong>Educational Disclaimer:</strong> All information shared in this community is strictly for educational and informational purposes only. Financial market participation involves significant risk of loss and may not be suitable for everyone. We do not provide financial advice, investment advisory, account management, or guaranteed outcomes.
       </div>
+      <div class="meta-disclaimer">
+        <strong>Meta Disclaimer:</strong> This website is not a part of the Meta™ website, Facebook™, Instagram™, or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Meta™ in any way. META™ and FACEBOOK™ are trademarks of Meta Platforms, Inc.
+      </div>
+    </div>
+
+    <!-- Popup Triggers Footer Links -->
+    <div class="footer-links">
+      <button class="footer-link" onclick="openModal('privacy')">Privacy Policy</button>
+      <button class="footer-link" onclick="openModal('terms')">Terms</button>
+      <button class="footer-link" onclick="openModal('about')">About Us</button>
+      <button class="footer-link" onclick="openModal('disclaimer')">Disclaimer</button>
+      <button class="footer-link" onclick="openModal('contact')">Contact</button>
     </div>
   </div>
 
@@ -810,54 +566,56 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
       }
     }
 
-    // Live Traders Counter Fluctuation
-    setInterval(() => {
-      const base = 5947;
-      const offset = Math.floor(Math.random() * 19) - 9;
-      document.getElementById('onlineCounter').innerText = `${(base + offset).toLocaleString()} Traders Online Now`;
-    }, 3200);
-
     // Content for Popups
     const modalData = {
+      privacy: {
+        title: "Privacy Policy",
+        content: `
+          <p>At <strong>EDGE 1% BOT</strong>, we respect your privacy.</p>
+          <p>1. <strong>Data Collection:</strong> We do not collect personal information such as phone numbers, addresses, or financial details directly on this landing page.</p>
+          <p>2. <strong>Cookies &amp; Analytics:</strong> Standard analytics tools (such as Meta Pixel) may be used to understand page visits and improve educational outreach.</p>
+          <p>3. <strong>Third-Party Links:</strong> Clicking the Telegram button redirects you to the Telegram platform, which is governed by Telegram's own privacy policy.</p>
+        `
+      },
       terms: {
         title: "Terms & Conditions",
         content: `
           <p>Welcome to <strong>EDGE 1% BOT</strong>.</p>
-          <p>1. <strong>Educational Content:</strong> All content, research, and analysis shared on this platform/channel are strictly for educational and informational purposes.</p>
-          <p>2. <strong>No Financial Advice:</strong> We do not provide guaranteed returns, portfolio management, or personal financial advice.</p>
-          <p>3. <strong>User Responsibility:</strong> Any trades or investments made based on our analysis are purely at your own risk and responsibility.</p>
+          <p>1. <strong>Educational Content Only:</strong> All chart studies, notes, and discussions shared are strictly for educational and informational purposes.</p>
+          <p>2. <strong>No Financial Advice:</strong> Nothing shared should be considered financial, investment, or legal advice. We do not offer account management or copy-trading services.</p>
+          <p>3. <strong>User Responsibility:</strong> Visitors are solely responsible for their own research and decisions.</p>
         `
       },
       about: {
         title: "About Us",
         content: `
-          <p><strong>EDGE 1% BOT</strong> is one of India's trusted market analysis and educational communities focused on Stock Markets.</p>
-          <p>With over <strong>5+ years of experience</strong> and <strong>50,000+ active members</strong>, our goal is to help traders understand price action, Nifty/BankNifty levels, and market psychology.</p>
+          <p><strong>EDGE 1% BOT</strong> is an independent online learning community dedicated to technical chart analysis, global market structure, and risk management education.</p>
+          <p>Our goal is to share objective educational notes so learners can build disciplined analytical habits.</p>
         `
       },
       disclaimer: {
-        title: "Risk & Meta Disclaimer",
+        title: "Risk & Platform Disclaimer",
         content: `
-          <p><strong>Market Risk Warning:</strong> Trading in Stock, Futures, Options, and Commodities involves substantial risk of loss and is not suitable for every investor. Valuations can fluctuate, and investors may lose more than their original investment.</p>
-          <p><strong>SEBI Notice:</strong> We are not SEBI-registered financial advisors. Please consult a certified financial advisor before taking any financial steps.</p>
-          <p><strong>Meta Platform Disclaimer:</strong> This website is not a part of the Meta™ website, Facebook™, Instagram™, or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Meta™ in any way.</p>
+          <p><strong>Market Risk Warning:</strong> Participating in global financial markets involves substantial risk of loss and is not suitable for all individuals. Past chart examples do not indicate future performance.</p>
+          <p><strong>Regulatory Notice:</strong> We are not licensed financial advisors. Please consult a qualified professional in your jurisdiction before making any financial decisions.</p>
+          <p><strong>Meta Platform Disclaimer:</strong> This site is not a part of the Meta™ website, Facebook™, Instagram™, or Meta Platforms, Inc., and is not endorsed by Meta™ in any way.</p>
         `
       },
       contact: {
         title: "Contact Us",
         content: `
-          <p>If you have any questions or queries, feel free to reach out to us:</p>
+          <p>For general questions regarding our educational community:</p>
           <div class="contact-item">
             <i class="fa-brands fa-telegram"></i>
-            <div><strong>Official Telegram Channel:</strong><br><a href="https://t.me/+NJyaGftQsQBlMTVl" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;">Click Here to Join EDGE 1% BOT</a></div>
+            <div><strong>Telegram Community:</strong><br><a href="https://t.me/+NJyaGftQsQBlMTVl" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Open EDGE 1% BOT</a></div>
           </div>
           <div class="contact-item">
             <i class="fa-solid fa-envelope"></i>
-            <div><strong>Email Support:</strong><br>contact@edge1percentbot.com</div>
+            <div><strong>Email Support:</strong><br>contact@edge1bot.com</div>
           </div>
           <div class="contact-item">
             <i class="fa-solid fa-clock"></i>
-            <div><strong>Support Hours:</strong><br>Mon - Sat (9:00 AM - 6:00 PM)</div>
+            <div><strong>Hours:</strong><br>Mon - Sat (9:00 AM - 6:00 PM IST)</div>
           </div>
         `
       }
@@ -866,14 +624,18 @@ src="https://www.facebook.com/tr?id=1779605646436554&ev=PageView&noscript=1"
     function openModal(type) {
       const data = modalData[type];
       if (!data) return;
+      
       document.getElementById('modalTitle').innerText = data.title;
       document.getElementById('modalBody').innerHTML = data.content;
-      document.getElementById('modalOverlay').classList.add('active');
+      
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('active');
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.remove('active');
       document.body.style.overflow = 'auto';
     }
 
